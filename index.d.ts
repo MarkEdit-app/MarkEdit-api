@@ -178,9 +178,15 @@ export interface MarkEdit {
   onEditorConfigChange(listener: (key: EditorConfigChange[0], value: EditorConfigChange[1]) => void): void;
 
   /**
-   * Open a plain text file in MarkEdit, or focus it if already open.
-   * @param path The file path.
-   * @param options Where to open the document.
+   * Open a plain text file or a folder in MarkEdit. Folders open as workspaces.
+   * If the document is already open, MarkEdit focuses it instead.
+   *
+   * For files in the current workspace, `automatic` opens the file in place,
+   * `tab` opens it in a new workspace tab, and `window` opens it in a standalone window.
+   * Otherwise, `automatic` follows the system tabbing preference.
+   *
+   * @param path The file or folder path.
+   * @param options Where to open the document. The default target is `automatic`.
    * @returns True on success; false on failure, without external fallback.
    */
   openDocument(path: string, options?: { target?: 'automatic' | 'window' | 'tab' }): Promise<boolean>;
@@ -202,6 +208,12 @@ export interface MarkEdit {
    * @returns The file-system paths, or an empty array if there are no recent documents.
    */
   recentDocumentPaths(): Promise<string[]>;
+
+  /**
+   * Get a snapshot of the workspace containing the calling editor.
+   * @returns The workspace information, or undefined for a standalone editor.
+   */
+  getWorkspaceInfo(): Promise<WorkspaceInfo | undefined>;
 
   /**
    * Open a file in the file system.
@@ -656,6 +668,27 @@ export interface TranslationService {
 export type TranslationResponse =
   | { succeeded: true; text: string }
   | { succeeded: false; error: string };
+
+/**
+ * A snapshot of an open workspace.
+ */
+export type WorkspaceInfo = {
+  /**
+   * Absolute path of the workspace's root folder.
+   */
+  rootPath: string;
+
+  /**
+   * Absolute path of the calling editor's document, regardless of which window has focus.
+   */
+  currentFilePath: string;
+
+  /**
+   * Absolute paths of the files currently displayed in this workspace's tabs and windows,
+   * including Quick Look previews. Excludes hidden editors and standalone windows.
+   */
+  openFilePaths: string[];
+};
 
 /**
  * Represents a file object with data and type information.
