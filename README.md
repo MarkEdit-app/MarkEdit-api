@@ -145,9 +145,9 @@ Document operations act on MarkEdit documents; file operations act on the file s
 
 | Task | APIs and considerations |
 | --- | --- |
-| Open a document | `openDocument(path, { target: 'automatic' \| 'window' \| 'tab' })` opens plain text in MarkEdit or focuses it if already open. It returns `false` on failure without falling back to an external app. |
+| Open a document | `openDocument(path, { target: 'automatic' \| 'window' \| 'tab' })` opens a text file or folder in MarkEdit, or focuses it if already open. It returns `false` on failure without falling back to an external app. |
 | Save or close | `saveDocument()` and `closeDocument()` act on the current document and resolve to booleans. |
-| Find recent documents | `recentDocumentPaths()` returns paths, most recent first. |
+| Find recent documents | `recentDocumentPaths()` returns file and folder paths, most recent first. |
 | Read files | `getFileContent(path?)`, `getFileObject(path?)`, and `getFileInfo(path?)` default to the current file. They return `undefined` on failure or when not found, as documented in the declarations. |
 | Browse directories | `listFiles(path)` returns file names, or `undefined` on failure. `getDirectoryPath(type)` resolves `home`, `documents`, `library`, `caches`, `temporary`, or `sharedContainer`. |
 | Create, move, or delete | `createFile(options)`, `moveFile(options)`, and `deleteFile(path)` return success booleans. Creating and moving can explicitly opt into overwriting with `overwrites: true`; `createFile` can also create a directory. |
@@ -156,6 +156,16 @@ Document operations act on MarkEdit documents; file operations act on the file s
 Use `editorAPI.getText()` for the live editor contents, including unsaved edits; use file APIs when you need content from disk. Check boolean and `undefined` results rather than assuming an operation succeeded.
 
 `FileObject.data` is **base64**, not plain text, and can be accompanied by `typeIdentifier` (UTI), `mimeType`, and `filenameExtension`. Preserve type information when passing binary content to another API. `FileInfo` includes the path, size, parent directory, directory flag, and creation/modification dates.
+
+### Workspaces
+
+Opening a folder creates a workspace. For files inside the calling editor's workspace, `openDocument(path)` opens in place, `target: 'tab'` opens a workspace tab, and `target: 'window'` opens a standalone window. Use `openFile(path)` to let macOS choose the application instead.
+
+`getWorkspaceInfo()` returns `undefined` for a standalone editor. Otherwise, it returns a snapshot of the calling editor's workspace. All paths are absolute.
+
+- `rootPath` is the workspace folder, which may differ from the current file's parent.
+- `currentFilePath` identifies the calling editor's document, regardless of focus.
+- `openFilePaths` lists files displayed in the workspace's tabs and windows, including Quick Look previews. It excludes hidden editors and standalone windows.
 
 ### Document Versions
 
