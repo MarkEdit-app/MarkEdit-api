@@ -180,6 +180,7 @@ Version IDs are valid only for the current session. `deleteLocalFileVersions(ids
 - `getPasteboardString()` reads text from the native general pasteboard, returning `undefined` when unavailable.
 - `getPasteboardItems()` returns typed items with base64 `data` and an optional `string` representation.
 - `runService(name, input?)` invokes a [macOS system service](https://support.apple.com/guide/mac-help/mchlp1012/mac) and reports success.
+- `openApplication(bundleIdentifier)` launches or activates an app by bundle identifier (e.g., `com.apple.Terminal`). It resolves to `false` if the app can't be found or opened.
 - `relaunchApp()` and `terminateApp()` prompt for unsaved changes. Reserve application-wide actions for explicit user commands.
 
 ## Storing Secrets

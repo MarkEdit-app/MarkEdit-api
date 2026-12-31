@@ -418,6 +418,13 @@ export interface MarkEdit {
    * @returns True if the service performed successfully.
    */
   runService(name: string, input?: string): Promise<boolean>;
+
+  /**
+   * Launch an application or activate it if it's already running.
+   * @param bundleIdentifier The application's bundle identifier, such as `com.apple.Terminal`.
+   * @returns True on success; false if the application can't be found or opened.
+   */
+  openApplication(bundleIdentifier: string): Promise<boolean>;
 }
 
 export interface EditorConfig {
