@@ -468,6 +468,11 @@ export type RuntimeInfo = {
    * WebKit version, such as `620.1.16`.
    */
   webkitVersion: string;
+
+  /**
+   * Layout direction of the application interface, independent of the document's writing direction.
+   */
+  layoutDirection?: 'ltr' | 'rtl';
 };
 
 /**

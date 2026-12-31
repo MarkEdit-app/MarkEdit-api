@@ -65,6 +65,8 @@ Register extensions, Markdown configs, and languages during initial script execu
 
 These declarations describe the latest API, not necessarily every installed MarkEdit version. Document your extension's requirements and feature-detect optional integrations when supporting older releases. `runtimeInfo()` reports the app version and build, macOS version, and WebKit version for diagnostics.
 
+Use `MarkEdit.runtimeInfo().layoutDirection` to arrange interface elements such as side-by-side panes. This reflects MarkEdit's interface, not the document's writing direction.
+
 ### Editing Text
 
 `editorAPI` provides convenient text operations:
